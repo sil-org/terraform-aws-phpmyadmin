@@ -7,10 +7,10 @@ resource "aws_alb_target_group" "phpmyadmin" {
     "/(.{0,32})(.*)/",
     "$1",
   )
-  port                 = "80"
+  port                 = 80
   protocol             = "HTTP"
   vpc_id               = var.vpc_id
-  deregistration_delay = "30"
+  deregistration_delay = 30
 
   stickiness {
     type = "lb_cookie"
@@ -42,7 +42,7 @@ resource "aws_alb_listener_rule" "phpmyadmin" {
 
 module "ecsservice" {
   source  = "sil-org/ecs-service/aws"
-  version = "~> 0.3.0"
+  version = "~> 1.0"
 
   cluster_id         = var.ecs_cluster_id
   service_name       = "pma-${var.app_name}"

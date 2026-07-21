@@ -1,3 +1,3 @@
 output "phpmyadmin_url" {
-  value = var.enable ? try(cloudflare_record.pmadns[0].hostname, "") : ""
+  value = var.enable ? "https://${var.subdomain}.${var.cloudflare_domain}" : ""
 }

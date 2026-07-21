@@ -62,20 +62,25 @@ module "ecsservice" {
 /*
  * Create Cloudflare DNS record
 */
-resource "cloudflare_record" "pmadns" {
-  count   = var.enable ? 1 : 0
-  zone_id = data.cloudflare_zones.domain.zones[0].id
+resource "cloudflare_dns_record" "pmadns" {
+  count = var.enable ? 1 : 0
+
+  zone_id = data.cloudflare_zone.domain.id
   name    = var.subdomain
-  value   = var.alb_dns_name
+  content = var.alb_dns_name
   type    = "CNAME"
   proxied = true
+  ttl     = 1
 }
 
-data "cloudflare_zones" "domain" {
-  filter {
-    name        = var.cloudflare_domain
-    lookup_type = "exact"
-    status      = "active"
+moved {
+  from = cloudflare_record.pmadns
+  to   = cloudflare_dns_record.pmadns
+}
+
+data "cloudflare_zone" "domain" {
+  filter = {
+    name = var.cloudflare_domain
   }
 }
 

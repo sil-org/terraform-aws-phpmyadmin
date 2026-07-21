@@ -1,6 +1,6 @@
 
 terraform {
-  required_version = ">= 1.2"
+  required_version = ">= 1.8"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -8,7 +8,7 @@ terraform {
     }
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = ">= 2.0.0, < 5.0.0"
+      version = "~> 5.0"
     }
   }
 }
